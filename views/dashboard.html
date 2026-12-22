@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="dashboard" data-title="Dashboard Overview" data-i18n-heading="page.dashboard.heading" data-i18n-doc-title="page.dashboard.title">
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="content-wrapper">
+        <div class="page-banner">
+          <div>
+            <h2 data-i18n="dash.bannerTitle">Farm Health Summary</h2>
+            <p data-i18n="dash.bannerSub">Live metrics fetched directly from your MySQL livestock records.</p>
+          </div>
+          <div class="btn-group">
+            <a href="/animals" class="btn btn-secondary" data-i18n="dash.btnRegisterAnimal">+ Register Animal</a>
+            <a href="/vaccinations" class="btn btn-primary" data-i18n="dash.btnRecordVac">+ Record Vaccination</a>
+          </div>
+        </div>
+
+        <!-- 6 Summary Cards -->
+        <section class="stats-grid" aria-label="Dashboard statistics">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label" data-i18n="dash.cardTotalAnimals">Total Animals</span>
+              <div class="stat-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20c4 0 7-2.5 7-6 0-2.5-1.5-4.5-3.5-5.5L14 5l-2 2-2-2-1.5 3.5C6.5 9.5 5 11.5 5 14c0 3.5 3 6 7 6z"/></svg></div>
+            </div>
+            <div class="stat-value" id="cardTotalAnimals">0</div>
+            <div class="stat-foot" data-i18n="dash.cardTotalAnimalsFoot">Registered in herd</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label" data-i18n="dash.cardHealthyAnimals">Healthy Animals</span>
+              <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            </div>
+            <div class="stat-value" id="cardHealthyAnimals">0</div>
+            <div class="stat-foot" data-i18n="dash.cardHealthyAnimalsFoot">Status: Healthy</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label" data-i18n="dash.cardUnderTreatment">Under Treatment</span>
+              <div class="stat-icon yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            </div>
+            <div class="stat-value" id="cardUnderTreatment">0</div>
+            <div class="stat-foot" data-i18n="dash.cardUnderTreatmentFoot">Active care needed</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label" data-i18n="dash.cardTotalVaccinations">Total Vaccinations</span>
+              <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/></svg></div>
+            </div>
+            <div class="stat-value" id="cardTotalVaccinations">0</div>
+            <div class="stat-foot" data-i18n="dash.cardTotalVaccinationsFoot">All recorded doses</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label" data-i18n="dash.cardUpcomingVaccinations">Upcoming Vaccines</span>
+              <div class="stat-icon yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            </div>
+            <div class="stat-value" id="cardUpcomingVaccinations">0</div>
+            <div class="stat-foot" data-i18n="dash.cardUpcomingVaccinationsFoot">Scheduled next due</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label" data-i18n="dash.cardOverdueVaccinations">Overdue Vaccines</span>
+              <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            </div>
+            <div class="stat-value" id="cardOverdueVaccinations">0</div>
+            <div class="stat-foot" data-i18n="dash.cardOverdueVaccinationsFoot">Immediate attention</div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="grid-3-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="dash.chartAnimalTitle">Animal Statistics by Type</h3>
+                <p class="card-subtitle" data-i18n="dash.chartAnimalSub">Distribution of registered livestock</p>
+              </div>
+              <a href="/animals" class="btn btn-secondary btn-sm" data-i18n="dash.viewAnimals">View Animals</a>
+            </div>
+            <div class="card-body">
+              <div class="chart-box">
+                <canvas id="animalStatsChart"></canvas>
+                <div id="animalChartEmpty" class="empty-state" style="display:none;padding-top:70px">
+                  <h4 data-i18n="dash.chartAnimalEmptyTitle">No livestock data yet</h4>
+                  <p style="margin:0" data-i18n="dash.chartAnimalEmptySub">Register animals to visualize your herd breakdown.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="dash.chartVacTitle">Vaccination Status</h3>
+                <p class="card-subtitle" data-i18n="dash.chartVacSub">Completed vs Upcoming vs Overdue</p>
+              </div>
+              <a href="/vaccinations" class="btn btn-secondary btn-sm" data-i18n="dash.tracker">Tracker</a>
+            </div>
+            <div class="card-body">
+              <div class="chart-box">
+                <canvas id="vaccinationStatusChart"></canvas>
+                <div id="vaccinationChartEmpty" class="empty-state" style="display:none;padding-top:70px">
+                  <h4 data-i18n="dash.chartVacEmptyTitle">No vaccination data yet</h4>
+                  <p style="margin:0" data-i18n="dash.chartVacEmptySub">Add vaccination records to view status distribution.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Data Row -->
+        <section class="grid-3-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="dash.recentHealthTitle">Recent Health Records</h3>
+                <p class="card-subtitle" data-i18n="dash.recentHealthSub">Latest veterinary examinations &amp; treatments</p>
+              </div>
+              <a href="/health-records" class="btn btn-secondary btn-sm" data-i18n="dash.viewAll">View All</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="common.animal">Animal</th>
+                    <th data-i18n="health.thExamDate">Exam Date</th>
+                    <th data-i18n="dash.thDiseaseDiagnosis">Disease / Diagnosis</th>
+                    <th data-i18n="common.doctor">Doctor</th>
+                    <th data-i18n="common.status">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentHealthBody">
+                  <tr><td colspan="5"><div class="loading-box"><div class="spinner"></div><span data-i18n="common.loading">Loading...</span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="dash.upcomingRemTitle">Upcoming Vaccination Reminders</h3>
+                <p class="card-subtitle" data-i18n="dash.upcomingRemSub">Overdue &amp; due within the next 30 days</p>
+              </div>
+              <a href="/reminders" class="btn btn-soft btn-sm" data-i18n="dash.manage">Manage</a>
+            </div>
+            <div class="item-list" id="dashboardRemindersList">
+              <div class="loading-box"><div class="spinner"></div><span data-i18n="common.loading">Loading...</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Activities -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" data-i18n="dash.recentActTitle">Recent Activities</h3>
+              <p class="card-subtitle" data-i18n="dash.recentActSub">Chronological farm logs and alerts</p>
+            </div>
+          </div>
+          <div class="item-list" id="recentActivitiesList">
+            <div class="loading-box"><div class="spinner"></div><span data-i18n="common.loading">Loading...</span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.js/chart.umd.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

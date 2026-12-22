@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body data-i18n-doc-title="page.login.title">
+  <div class="auth-page">
+    <section class="auth-hero">
+      <div class="auth-brand">
+        <img src="/images/logo.svg" alt="LivestockCare Logo">
+        <div>
+          <div class="auth-brand-title" data-i18n="app.name">LivestockCare</div>
+          <div class="auth-brand-sub" data-i18n="app.tagline">Health Recorder &amp; Vaccination Tracker</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <h1 data-i18n="auth.heroTitleLogin">Healthier herds start with smarter records.</h1>
+        <p data-i18n="auth.heroDescLogin">Track every animal's medical examinations, treatments, veterinary consultations, and vaccination due dates from one clean, secure dashboard.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span data-i18n="auth.heroFeat1">Individual animal profiles with auto-generated IDs</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span data-i18n="auth.heroFeat2">Dynamic 7-day, 30-day &amp; overdue vaccination reminders</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span data-i18n="auth.heroFeat3">Real-time MySQL health reports, charts &amp; CSV exports</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer" data-i18n="auth.heroFooterLogin">
+        Built for Farmers, Livestock Owners &amp; Veterinary Doctors
+      </div>
+    </section>
+
+    <main class="auth-panel">
+      <div class="auth-lang-bar">
+        <div class="lang-switcher" role="group" data-i18n-aria="common.selectLanguage" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang-btn="kn" aria-pressed="false">ಕನ್ನಡ</button>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <img src="/images/logo.svg" alt="Logo">
+          <div>
+            <div style="font-weight:800;font-size:17px" data-i18n="app.name">LivestockCare</div>
+            <div class="form-hint" data-i18n="app.tagline">Health &amp; Vaccination Tracker</div>
+          </div>
+        </div>
+
+        <div class="auth-card-header">
+          <h2 data-i18n="auth.loginTitle">Welcome back</h2>
+          <p data-i18n="auth.loginSubtitle">Sign in to manage your farm's livestock health and vaccination records.</p>
+        </div>
+
+        <div id="authAlert" class="alert" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group" style="margin-bottom:16px">
+            <label class="form-label" for="email"><span data-i18n="auth.email">Email Address</span> <span class="req">*</span></label>
+            <input class="form-control" type="email" id="email" name="email" data-i18n-placeholder="auth.emailPlaceholder" placeholder="farmer@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group" style="margin-bottom:18px">
+            <label class="form-label" for="password"><span data-i18n="auth.password">Password</span> <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input class="form-control" type="password" id="password" name="password" data-i18n-placeholder="auth.passwordPlaceholder" placeholder="Enter your password" required autocomplete="current-password" style="padding-right:64px">
+              <button type="button" class="password-toggle" data-target="password" data-i18n="common.show">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary auth-submit" data-i18n="auth.signIn">Sign In</button>
+        </form>
+
+        <div class="auth-switch">
+          <span data-i18n="auth.noAccount">Don't have an account?</span> <a href="/register" data-i18n="auth.createFarmerAccount">Create a farmer account</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

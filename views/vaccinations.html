@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaccination Tracker — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="vaccinations" data-title="Vaccination Tracker" data-i18n-heading="page.vaccinations.heading" data-i18n-doc-title="page.vaccinations.title">
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="content-wrapper">
+        <div class="page-banner">
+          <div>
+            <h2 data-i18n="vac.bannerTitle">Vaccination Tracker</h2>
+            <p data-i18n="vac.bannerSub">Track administered doses, veterinary-advised due dates, and automatically calculated status indicators.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="addVacBtn" data-i18n="vac.btnAdd">+ Add Vaccination</button>
+        </div>
+
+        <div class="card">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-status=""><span data-i18n="common.all">All</span> <span class="tab-count" id="countAll">0</span></button>
+            <button type="button" class="tab-btn" data-status="Completed"><span data-i18n="vacStatus.Completed">Completed</span> <span class="tab-count" id="countCompleted">0</span></button>
+            <button type="button" class="tab-btn" data-status="Upcoming"><span data-i18n="vacStatus.Upcoming">Upcoming</span> <span class="tab-count" id="countUpcoming">0</span></button>
+            <button type="button" class="tab-btn" data-status="Overdue"><span data-i18n="vacStatus.Overdue">Overdue</span> <span class="tab-count" id="countOverdue">0</span></button>
+          </div>
+
+          <div class="filters-bar">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="form-control" id="vacSearch" data-i18n-placeholder="vac.searchPlaceholder" placeholder="Search by Animal ID, name, vaccine, disease prevented, or doctor...">
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-secondary)">
+              <span class="badge badge-green" data-i18n="vacStatus.Completed">Completed</span>
+              <span class="badge badge-yellow" data-i18n="vacStatus.Upcoming">Upcoming</span>
+              <span class="badge badge-red" data-i18n="vacStatus.Overdue">Overdue</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="common.animal">Animal</th>
+                  <th data-i18n="vac.thVaccine">Vaccine Name</th>
+                  <th data-i18n="vac.thDisease">Disease Prevented</th>
+                  <th data-i18n="vac.thVacDate">Vaccination Date</th>
+                  <th data-i18n="vac.thDueDate">Next Due Date</th>
+                  <th data-i18n="vac.thDose">Dose</th>
+                  <th data-i18n="common.doctor">Doctor</th>
+                  <th data-i18n="vac.thStatusActions">Status &amp; Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vacTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Vaccination Modal -->
+  <div class="modal-backdrop" id="vacModal" role="dialog" aria-modal="true" aria-labelledby="vacModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="vacModalTitle" data-i18n="vac.modalAddTitle">Add Vaccination Record</h3>
+        <button type="button" class="btn-icon" data-close-modal="vacModal" data-i18n-aria="common.close">&times;</button>
+      </div>
+      <form id="vacForm">
+        <div class="modal-body">
+          <div id="vacFormAlert" class="alert" role="alert"></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="vac_animal_id"><span data-i18n="common.animal">Animal</span> <span class="req">*</span></label>
+              <select class="form-control" id="vac_animal_id" name="animal_id" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vaccine_name"><span data-i18n="vac.fieldVaccineName">Vaccine Name</span> <span class="req">*</span></label>
+              <input class="form-control" type="text" id="vaccine_name" name="vaccine_name" data-i18n-placeholder="vac.fieldVaccineNamePh" placeholder="e.g., FMD Vaccine" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="disease_prevented"><span data-i18n="vac.fieldDisease">Disease Prevented</span> <span class="req">*</span></label>
+              <input class="form-control" type="text" id="disease_prevented" name="disease_prevented" data-i18n-placeholder="vac.fieldDiseasePh" placeholder="e.g., Foot and Mouth Disease" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vaccine_dose"><span data-i18n="vac.fieldDose">Vaccine Dose</span> <span class="req">*</span></label>
+              <input class="form-control" type="text" id="vaccine_dose" name="vaccine_dose" data-i18n-placeholder="vac.fieldDosePh" placeholder="e.g., 2 ml SC" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vaccination_date"><span data-i18n="vac.fieldVacDate">Vaccination Date</span> <span class="req">*</span></label>
+              <input class="form-control" type="date" id="vaccination_date" name="vaccination_date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="next_due_date" data-i18n="vac.fieldNextDue">Next Due Date (Vet Advice)</label>
+              <input class="form-control" type="date" id="next_due_date" name="next_due_date">
+              <span class="form-hint" data-i18n="vac.fieldNextDueHint">Enter only the date recommended by your veterinarian.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vac_doctor_id" data-i18n="health.fieldAssignDoctor">Assign Saved Doctor</label>
+              <select class="form-control" id="vac_doctor_id" name="doctor_id"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vac_doctor_name"><span data-i18n="vac.fieldDoctor">Veterinary Doctor</span> <span class="req">*</span></label>
+              <input class="form-control" type="text" id="vac_doctor_name" name="doctor_name" data-i18n-placeholder="health.fieldDoctorNamePh" placeholder="Dr. Name" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="vac_notes" data-i18n="common.notes">Notes</label>
+              <textarea class="form-control" id="vac_notes" name="notes" data-i18n-placeholder="vac.fieldNotesPh" placeholder="Batch number, reaction notes, or veterinary remarks..."></textarea>
+            </div>
+          </div>
+          <div class="form-hint" style="margin-top:8px" data-i18n="vac.autoStatusHint">Status (Completed, Upcoming, Overdue) is calculated automatically from today's date and the dates above.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="vacModal" data-i18n="common.cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="vacSaveBtn" data-i18n="vac.btnSave">Save Vaccination</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/vaccinations.js"></script>
+</body>
+</html>

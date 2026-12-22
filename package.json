@@ -1,0 +1,32 @@
+{
+  "name": "livestock-health-tracker",
+  "version": "1.0.0",
+  "description": "Livestock Health Recorder & Vaccination Tracker - Full-stack web application built with Node.js, Express, and MySQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node database/init-db.js"
+  },
+  "keywords": [
+    "livestock",
+    "health",
+    "vaccination",
+    "veterinary",
+    "agriculture",
+    "express",
+    "mysql"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "chart.js": "^4.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "mysql2": "^3.12.0"
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Profile — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/print.css">
+</head>
+<body data-page="animals" data-title="Animal Profile" data-i18n-heading="page.animalProfile.heading" data-i18n-doc-title="page.animalProfile.title">
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="content-wrapper" id="profileContainer">
+        <div class="page-banner no-print" style="margin-bottom:16px">
+          <a href="/animals" class="btn btn-secondary btn-sm">&larr; <span data-i18n="profile.back">Back to Animals</span></a>
+          <div class="btn-group">
+            <a id="quickAddHealth" href="/health-records" class="btn btn-soft btn-sm" data-i18n="profile.quickAddHealth">+ Add Health Record</a>
+            <a id="quickAddVaccination" href="/vaccinations" class="btn btn-primary btn-sm" data-i18n="profile.quickAddVac">+ Add Vaccination</a>
+          </div>
+        </div>
+
+        <section class="profile-hero" id="profileHero">
+          <div class="loading-box" style="color:#fff"><div class="spinner"></div><span data-i18n="profile.loading">Loading profile...</span></div>
+        </section>
+
+        <div class="card">
+          <div class="tabs no-print">
+            <button type="button" class="tab-btn active" data-tab="details" data-i18n="profile.tabDetails">Overview &amp; Details</button>
+            <button type="button" class="tab-btn" data-tab="health"><span data-i18n="profile.tabHealth">Health History</span> <span class="tab-count" id="healthTabCount">0</span></button>
+            <button type="button" class="tab-btn" data-tab="vaccinations"><span data-i18n="profile.tabVaccinations">Vaccination History</span> <span class="tab-count" id="vacTabCount">0</span></button>
+          </div>
+
+          <div class="card-body" data-tab-panel="details">
+            <div class="detail-grid" id="animalDetailsGrid"></div>
+            <div class="detail-box" style="margin-top:16px">
+              <div class="detail-box-label" data-i18n="common.additionalNotes">Additional Notes</div>
+              <div id="animalNotesBox" style="margin-top:6px;font-size:13.5px;color:var(--text-secondary)">—</div>
+            </div>
+          </div>
+
+          <div class="card-body" data-tab-panel="health" style="display:none">
+            <div id="healthTimelineContainer"></div>
+          </div>
+
+          <div class="table-wrap" data-tab-panel="vaccinations" style="display:none">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="vac.thVaccine">Vaccine Name</th>
+                  <th data-i18n="vac.thDisease">Disease Prevented</th>
+                  <th data-i18n="vac.thVacDate">Vaccination Date</th>
+                  <th data-i18n="vac.thDueDate">Next Due Date</th>
+                  <th data-i18n="vac.thDose">Dose</th>
+                  <th data-i18n="vac.fieldDoctor">Veterinary Doctor</th>
+                  <th data-i18n="common.status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="profileVacBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/animal-profile.js"></script>
+</body>
+</html>

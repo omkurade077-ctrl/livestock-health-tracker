@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veterinary Doctors — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="doctors" data-title="Veterinary Doctors" data-i18n-heading="page.doctors.heading" data-i18n-doc-title="page.doctors.title">
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="content-wrapper">
+        <div class="page-banner">
+          <div>
+            <h2 data-i18n="doc.bannerTitle">Veterinary Doctor Directory</h2>
+            <p data-i18n="doc.bannerSub">Manage trusted veterinarians and assign them to health and vaccination records.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="addDoctorBtn" data-i18n="doc.btnAdd">+ Add Doctor</button>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="filters-bar" style="border-bottom:none">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="form-control" id="doctorSearch" data-i18n-placeholder="doc.searchPlaceholder" placeholder="Search by doctor name, qualification, specialization, or phone...">
+            </div>
+          </div>
+        </div>
+
+        <section class="doctor-grid" id="doctorsGrid"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Doctor Modal -->
+  <div class="modal-backdrop" id="doctorModal" role="dialog" aria-modal="true" aria-labelledby="doctorModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="doctorModalTitle" data-i18n="doc.modalAddTitle">Add Veterinary Doctor</h3>
+        <button type="button" class="btn-icon" data-close-modal="doctorModal" data-i18n-aria="common.close">&times;</button>
+      </div>
+      <form id="doctorForm">
+        <div class="modal-body">
+          <div id="doctorFormAlert" class="alert" role="alert"></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="doctor_name"><span data-i18n="doc.fieldName">Doctor Name</span> <span class="req">*</span></label>
+              <input class="form-control" type="text" id="doctor_name" name="doctor_name" data-i18n-placeholder="doc.fieldNamePh" placeholder="e.g., Dr. Suresh Deshmukh" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qualification"><span data-i18n="doc.fieldQual">Qualification</span> <span class="req">*</span></label>
+              <input class="form-control" type="text" id="qualification" name="qualification" data-i18n-placeholder="doc.fieldQualPh" placeholder="e.g., B.V.Sc & A.H., M.V.Sc" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone_number"><span data-i18n="auth.phone">Phone Number</span> <span class="req">*</span></label>
+              <input class="form-control" type="tel" id="phone_number" name="phone_number" data-i18n-placeholder="auth.phonePlaceholder" placeholder="9876543210" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc_email" data-i18n="auth.email">Email Address</label>
+              <input class="form-control" type="email" id="doc_email" name="email" data-i18n-placeholder="doc.fieldEmailPh" placeholder="doctor@clinic.com">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="specialization" data-i18n="doc.spec">Specialization</label>
+              <input class="form-control" type="text" id="specialization" name="specialization" data-i18n-placeholder="doc.fieldSpecPh" placeholder="e.g., Bovine Medicine, Poultry Health, Reproduction">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="doc_address" data-i18n="doc.fieldAddress">Clinic / Address</label>
+              <textarea class="form-control" id="doc_address" name="address" data-i18n-placeholder="doc.fieldAddressPh" placeholder="Clinic name, road, village/city..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="doctorModal" data-i18n="common.cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="doctorSaveBtn" data-i18n="doc.btnSave">Save Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/doctors.js"></script>
+</body>
+</html>
