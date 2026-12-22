@@ -1,0 +1,64 @@
+/* ============================================================================
+   Print Stylesheet for Reports and Animal Profiles
+   ============================================================================ */
+@media print {
+  .sidebar,
+  .topbar,
+  .sidebar-overlay,
+  .filters-bar,
+  .tabs,
+  .btn,
+  .btn-group,
+  .no-print,
+  .actions-cell,
+  .toast-container {
+    display: none !important;
+  }
+
+  .main-area {
+    margin-left: 0 !important;
+  }
+
+  .content-wrapper {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    font-size: 12px !important;
+  }
+
+  .card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .print-only-header {
+    display: block !important;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #15803d;
+    padding-bottom: 10px;
+  }
+
+  .profile-hero {
+    background: #f0fdf4 !important;
+    color: #13251b !important;
+    border: 1px solid #15803d !important;
+  }
+
+  .profile-meta {
+    color: #485e52 !important;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+  }
+}
+
+.print-only-header {
+  display: none;
+}

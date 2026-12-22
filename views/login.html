@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-hero">
+      <div class="auth-brand">
+        <img src="/images/logo.svg" alt="LivestockCare Logo">
+        <div>
+          <div class="auth-brand-title">LivestockCare</div>
+          <div class="auth-brand-sub">Health Recorder &amp; Vaccination Tracker</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <h1>Healthier herds start with smarter records.</h1>
+        <p>Track every animal's medical examinations, treatments, veterinary consultations, and vaccination due dates from one clean, secure dashboard.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Individual animal profiles with auto-generated IDs</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Dynamic 7-day, 30-day &amp; overdue vaccination reminders</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Real-time MySQL health reports, charts &amp; CSV exports</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        Built for Farmers, Livestock Owners &amp; Veterinary Doctors
+      </div>
+    </section>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <img src="/images/logo.svg" alt="Logo">
+          <div>
+            <div style="font-weight:800;font-size:17px">LivestockCare</div>
+            <div class="form-hint">Health &amp; Vaccination Tracker</div>
+          </div>
+        </div>
+
+        <div class="auth-card-header">
+          <h2>Welcome back</h2>
+          <p>Sign in to manage your farm's livestock health and vaccination records.</p>
+        </div>
+
+        <div id="authAlert" class="alert" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group" style="margin-bottom:16px">
+            <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+            <input class="form-control" type="email" id="email" name="email" placeholder="farmer@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group" style="margin-bottom:18px">
+            <label class="form-label" for="password">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input class="form-control" type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password" style="padding-right:58px">
+              <button type="button" class="password-toggle" data-target="password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary auth-submit">Sign In</button>
+        </form>
+
+        <div class="auth-switch">
+          Don't have an account? <a href="/register">Create a farmer account</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

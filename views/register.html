@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-hero">
+      <div class="auth-brand">
+        <img src="/images/logo.svg" alt="LivestockCare Logo">
+        <div>
+          <div class="auth-brand-title">LivestockCare</div>
+          <div class="auth-brand-sub">Health Recorder &amp; Vaccination Tracker</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <h1>Keep every animal safe, vaccinated, and accounted for.</h1>
+        <p>Create your free account to store private, secure livestock health histories linked to your farm location and preferred veterinary doctors.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Private account isolation for your herd data</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Bcrypt password hashing &amp; protected sessions</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Complete veterinary advice–based due date tracking</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        Secure Livestock Record Management System
+      </div>
+    </section>
+
+    <main class="auth-panel">
+      <div class="auth-card wide">
+        <div class="auth-mobile-brand">
+          <img src="/images/logo.svg" alt="Logo">
+          <div>
+            <div style="font-weight:800;font-size:17px">LivestockCare</div>
+            <div class="form-hint">Health &amp; Vaccination Tracker</div>
+          </div>
+        </div>
+
+        <div class="auth-card-header">
+          <h2>Create your account</h2>
+          <p>Register your farm details to get started in less than a minute.</p>
+        </div>
+
+        <div id="authAlert" class="alert" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-grid" style="margin-bottom:14px">
+            <div class="form-group full">
+              <label class="form-label" for="full_name">Full Name <span class="req">*</span></label>
+              <input class="form-control" type="text" id="full_name" name="full_name" placeholder="e.g., Ramesh Patil" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+              <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone_number">Phone Number <span class="req">*</span></label>
+              <input class="form-control" type="tel" id="phone_number" name="phone_number" placeholder="9876543210" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="village">Village <span class="req">*</span></label>
+              <input class="form-control" type="text" id="village" name="village" placeholder="Enter your village" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="district">District <span class="req">*</span></label>
+              <input class="form-control" type="text" id="district" name="district" placeholder="Enter your district" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="password">Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input class="form-control" type="password" id="password" name="password" placeholder="Min. 8 characters" required minlength="8" autocomplete="new-password" style="padding-right:58px">
+                <button type="button" class="password-toggle" data-target="password">Show</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirm_password">Confirm Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input class="form-control" type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required minlength="8" autocomplete="new-password" style="padding-right:58px">
+                <button type="button" class="password-toggle" data-target="confirm_password">Show</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="registerSubmitBtn" class="btn btn-primary auth-submit">Create Account</button>
+        </form>
+
+        <div class="auth-switch">
+          Already registered? <a href="/login">Sign in here</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

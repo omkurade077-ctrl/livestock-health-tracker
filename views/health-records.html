@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Records — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="health-records" data-title="Health Records">
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="content-wrapper">
+        <div class="page-banner">
+          <div>
+            <h2>Animal Health &amp; Medical History</h2>
+            <p>Record examinations, diagnoses, treatments, and prescriptions (<span id="healthCountLabel">0 records</span>).</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="addHealthBtn">+ Add Health Record</button>
+        </div>
+
+        <div class="card">
+          <div class="filters-bar">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="form-control" id="healthSearch" placeholder="Search by Animal ID, name, disease, symptoms, or doctor...">
+            </div>
+            <select class="form-control" id="healthStatusFilter" style="width:auto;min-width:165px">
+              <option value="">All Statuses</option>
+              <option value="Healthy">Healthy</option>
+              <option value="Sick">Sick</option>
+              <option value="Under Treatment">Under Treatment</option>
+              <option value="Recovered">Recovered</option>
+            </select>
+            <input type="date" class="form-control" id="healthStartDate" style="width:auto" title="From date">
+            <input type="date" class="form-control" id="healthEndDate" style="width:auto" title="To date">
+            <button type="button" class="btn btn-secondary btn-sm" id="resetHealthFilters">Reset</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Animal</th>
+                  <th>Exam Date</th>
+                  <th>Disease &amp; Symptoms</th>
+                  <th>Diagnosis</th>
+                  <th>Treatment &amp; Rx</th>
+                  <th>Doctor</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="healthTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Health Record Modal -->
+  <div class="modal-backdrop" id="healthModal" role="dialog" aria-modal="true" aria-labelledby="healthModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="healthModalTitle">Add Health Record</h3>
+        <button type="button" class="btn-icon" data-close-modal="healthModal">&times;</button>
+      </div>
+      <form id="healthForm">
+        <div class="modal-body">
+          <div id="healthFormAlert" class="alert" role="alert"></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="hr_animal_id">Animal <span class="req">*</span></label>
+              <select class="form-control" id="hr_animal_id" name="animal_id" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="examination_date">Examination Date <span class="req">*</span></label>
+              <input class="form-control" type="date" id="examination_date" name="examination_date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hr_doctor_id">Assign Saved Doctor</label>
+              <select class="form-control" id="hr_doctor_id" name="doctor_id"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hr_doctor_name">Veterinary Doctor Name <span class="req">*</span></label>
+              <input class="form-control" type="text" id="hr_doctor_name" name="doctor_name" placeholder="Dr. Name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="disease_name">Disease Name</label>
+              <input class="form-control" type="text" id="disease_name" name="disease_name" placeholder="e.g., Mastitis, Routine Check">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hr_health_status">Health Status <span class="req">*</span></label>
+              <select class="form-control" id="hr_health_status" name="health_status" required>
+                <option value="Healthy">Healthy</option>
+                <option value="Sick">Sick</option>
+                <option value="Under Treatment">Under Treatment</option>
+                <option value="Recovered">Recovered</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="symptoms">Symptoms <span class="req">*</span></label>
+              <textarea class="form-control" id="symptoms" name="symptoms" placeholder="Describe observed symptoms..." required></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="diagnosis">Diagnosis <span class="req">*</span></label>
+              <textarea class="form-control" id="diagnosis" name="diagnosis" placeholder="Veterinary diagnosis..." required></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="treatment_given">Treatment Given <span class="req">*</span></label>
+              <textarea class="form-control" id="treatment_given" name="treatment_given" placeholder="Treatment administered..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medicines_prescribed">Medicines Prescribed</label>
+              <input class="form-control" type="text" id="medicines_prescribed" name="medicines_prescribed" placeholder="e.g., Antibiotic 5ml IM">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="next_checkup_date">Next Checkup Date</label>
+              <input class="form-control" type="date" id="next_checkup_date" name="next_checkup_date">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="additional_notes">Additional Notes</label>
+              <textarea class="form-control" id="additional_notes" name="additional_notes" placeholder="Optional follow-up notes..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="healthModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="healthSaveBtn">Save Health Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/health-records.js"></script>
+</body>
+</html>

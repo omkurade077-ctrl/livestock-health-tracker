@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Livestock Health Recorder &amp; Vaccination Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="settings" data-title="Account Settings">
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="content-wrapper">
+        <div class="page-banner">
+          <div>
+            <h2>Account &amp; Farm Settings</h2>
+            <p>Update your personal details, farm location, reminder preference, and security password.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Profile Information</h3>
+                <p class="card-subtitle">Shown across your dashboard and reports</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="profileAlert" class="alert" role="alert"></div>
+              <form id="profileForm">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label" for="set_full_name">Full Name <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="set_full_name" name="full_name" required>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="set_email">Email Address (Read-only)</label>
+                    <input class="form-control" type="email" id="set_email" name="email" readonly style="background:#f3f6f4">
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="set_phone">Phone Number <span class="req">*</span></label>
+                    <input class="form-control" type="tel" id="set_phone" name="phone_number" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set_village">Village <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="set_village" name="village" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set_district">District <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="set_district" name="district" required>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="reminder_days_before">Default Reminder Lead Time (days)</label>
+                    <input class="form-control" type="number" min="1" max="90" id="reminder_days_before" name="reminder_days_before">
+                  </div>
+                </div>
+                <div style="margin-top:18px">
+                  <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile Changes</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Change Password</h3>
+                <p class="card-subtitle">Protected with bcrypt hashing</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="passwordAlert" class="alert" role="alert"></div>
+              <form id="passwordForm">
+                <div class="form-group" style="margin-bottom:14px">
+                  <label class="form-label" for="current_password">Current Password <span class="req">*</span></label>
+                  <input class="form-control" type="password" id="current_password" name="current_password" required autocomplete="current-password">
+                </div>
+                <div class="form-group" style="margin-bottom:14px">
+                  <label class="form-label" for="new_password">New Password <span class="req">*</span></label>
+                  <input class="form-control" type="password" id="new_password" name="new_password" minlength="8" placeholder="Min. 8 characters" required autocomplete="new-password">
+                </div>
+                <div class="form-group" style="margin-bottom:18px">
+                  <label class="form-label" for="set_confirm_password">Confirm New Password <span class="req">*</span></label>
+                  <input class="form-control" type="password" id="set_confirm_password" name="confirm_password" minlength="8" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-primary" id="changePasswordBtn">Update Password</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>
